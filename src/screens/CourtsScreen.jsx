@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import AdminCreate from '../components/AdminCreate';
 import Header from '../components/Header';
 import {
   courtsAPI,
@@ -16,6 +17,7 @@ import {
   getApiList,
 } from '../services/api';
 import { COLORS } from '../theme/colors';
+import { courtForm } from '../utils/adminForms';
 import { formatPrice, LOWEST_HOURLY_PRICE } from '../utils/booking';
 
 const CourtsScreen = ({ navigation }) => {
@@ -87,6 +89,7 @@ const CourtsScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <Header title="Courts" subtitle="Select a court to book a slot" />
+      <AdminCreate form={courtForm} onCreated={fetchCourts} />
 
       <View style={styles.searchWrap}>
         <TextInput

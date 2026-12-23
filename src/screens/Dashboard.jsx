@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useSelector } from 'react-redux';
 import Header from '../components/Header';
 import {
   courtsAPI,
@@ -20,7 +19,6 @@ import { COLORS } from '../theme/colors';
 import { formatPrice, LOWEST_HOURLY_PRICE } from '../utils/booking';
 
 const Dashboard = ({ navigation }) => {
-  const user = useSelector(state => state.auth.user);
   const [courts, setCourts] = useState([]);
   const [tournaments, setTournaments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -82,11 +80,7 @@ const Dashboard = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Header
-        title={`Hi, ${user?.name?.split(' ')[0] || 'Player'}`}
-        subtitle="Ready for your next padel match?"
-        showLogo
-      />
+      <Header showLogo />
 
       <ScrollView
         contentContainerStyle={styles.content}

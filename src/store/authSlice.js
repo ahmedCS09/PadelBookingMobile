@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { authAPI, USER_KEY } from '../services/api';
+import { authAPI, getApiErrorMessage, USER_KEY } from '../services/api';
 
 const getUserFromResponse = response => {
   const data = response?.data || {};
@@ -85,6 +85,20 @@ export const registerUser = createAsyncThunk(
   },
 );
 
+export const updateProfile = createAsyncThunk(
+  'auth/updateProfile',
+  async (payload, { rejectWithValue }) => {
+    try {
+      const user = getUserFromResponse(await authAPI.updateProfile(payload));
+      return { user: await persistUser(user) };
+    } catch (error) {
+      return rejectWithValue(
+        getApiErrorMessage(error, 'Failed to update profile.'),
+      );
+    }
+  },
+);
+
 export const logoutUser = createAsyncThunk('auth/logoutUser', async () => {
   try {
     await authAPI.logout();
@@ -148,6 +162,9 @@ const authSlice = createSlice({
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        state.user = action.payload.user;
       })
       .addCase(logoutUser.fulfilled, state => {
         state.user = null;

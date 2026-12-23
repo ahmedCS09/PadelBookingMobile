@@ -13,6 +13,8 @@ import {
   View,
 } from 'react-native';
 import { useSelector } from 'react-redux';
+import AdminCreate from '../components/AdminCreate';
+import AdminOrders from '../components/AdminOrders';
 import Header from '../components/Header';
 import {
   getApiErrorMessage,
@@ -25,10 +27,13 @@ import { payByCard, recordPayment } from '../services/cardPayment';
 import { saveAndVerify } from '../services/verifiedSave';
 import PaymentMethodPicker from '../components/PaymentMethodPicker';
 import { COLORS } from '../theme/colors';
+import { productForm } from '../utils/adminForms';
 import { formatPrice } from '../utils/booking';
 
 const ShopScreen = () => {
   const user = useSelector(state => state.auth.user);
+  const isAdmin = user?.role === 'admin';
+  const [showOrders, setShowOrders] = useState(false);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -428,9 +433,47 @@ const ShopScreen = () => {
     );
   };
 
+  const adminTabs = isAdmin ? (
+    <View style={styles.adminTabs}>
+      {[
+        { label: 'Products', selected: !showOrders, orders: false },
+        { label: 'All orders', selected: showOrders, orders: true },
+      ].map(tab => (
+        <TouchableOpacity
+          key={tab.label}
+          style={[styles.adminTab, tab.selected && styles.adminTabSelected]}
+          onPress={() => setShowOrders(tab.orders)}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: tab.selected }}
+        >
+          <Text
+            style={[
+              styles.adminTabText,
+              tab.selected && styles.adminTabTextSelected,
+            ]}
+          >
+            {tab.label}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  ) : null;
+
+  if (isAdmin && showOrders) {
+    return (
+      <View style={styles.container}>
+        <Header title="Shop" subtitle="Manage customer orders" />
+        {adminTabs}
+        <AdminOrders onDelivered={fetchProducts} />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Header title="Shop" subtitle="Rackets, balls & padel accessories" />
+      {adminTabs}
+      <AdminCreate form={productForm} onCreated={fetchProducts} />
       <View style={styles.cartBar}>
         <Text style={styles.cartCount}>
           {cartQuantity} {cartQuantity === 1 ? 'item' : 'items'} in cart
@@ -631,6 +674,32 @@ const ShopScreen = () => {
 };
 
 const styles = StyleSheet.create({
+  adminTabs: {
+    flexDirection: 'row',
+    marginHorizontal: 20,
+    marginTop: 14,
+    padding: 4,
+    borderRadius: 12,
+    backgroundColor: COLORS.surfaceMuted,
+  },
+  adminTab: {
+    flex: 1,
+    borderRadius: 9,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  adminTabSelected: {
+    backgroundColor: COLORS.surface,
+  },
+  adminTabText: {
+    color: COLORS.textSecondary,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  adminTabTextSelected: {
+    color: COLORS.primary,
+    fontWeight: '700',
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

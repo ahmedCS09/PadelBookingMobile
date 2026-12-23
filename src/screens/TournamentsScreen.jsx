@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
+import AdminCreate from '../components/AdminCreate';
 import Header from '../components/Header';
 import {
   getApiErrorMessage,
@@ -23,6 +24,7 @@ import {
 import { payByCard, recordPayment } from '../services/cardPayment';
 import { saveAndVerify } from '../services/verifiedSave';
 import { COLORS } from '../theme/colors';
+import { tournamentForm } from '../utils/adminForms';
 
 const TournamentsScreen = () => {
   const user = useSelector(state => state.auth.user);
@@ -238,6 +240,7 @@ const TournamentsScreen = () => {
   return (
     <View style={styles.container}>
       <Header title="Tournaments" subtitle="Compete in local padel events" />
+      <AdminCreate form={tournamentForm} onCreated={fetchTournaments} />
 
       {loading ? (
         <ActivityIndicator
