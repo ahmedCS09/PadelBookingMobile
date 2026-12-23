@@ -85,6 +85,7 @@ const Dashboard = ({ navigation }) => {
       <Header
         title={`Hi, ${user?.name?.split(' ')[0] || 'Player'}`}
         subtitle="Ready for your next padel match?"
+        showLogo
       />
 
       <ScrollView
@@ -98,7 +99,7 @@ const Dashboard = ({ navigation }) => {
         }
       >
         <View style={styles.heroCard}>
-          <Text style={styles.heroBadge}>PADEL CLUB</Text>
+          <Text style={styles.heroBadge}>COURT BOOKING</Text>
           <Text style={styles.heroTitle}>Book Your Court in Seconds</Text>
           <Text style={styles.heroSubtitle}>
             Choose your preferred date, time slot, and match type.
@@ -205,13 +206,13 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   heroCard: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.primaryDark,
     borderRadius: 22,
     padding: 22,
     marginBottom: 20,
   },
   heroBadge: {
-    color: COLORS.primaryLight,
+    color: COLORS.accent,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1,
@@ -224,20 +225,20 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   heroSubtitle: {
-    color: 'rgba(255,255,255,0.85)',
+    color: COLORS.onPrimaryMuted,
     fontSize: 14,
     lineHeight: 20,
     marginBottom: 18,
   },
   heroButton: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.accent,
     alignSelf: 'flex-start',
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 12,
   },
   heroButtonText: {
-    color: COLORS.primary,
+    color: COLORS.primaryDark,
     fontWeight: '700',
     fontSize: 14,
   },

@@ -11,8 +11,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { logoutUser } from '../store/authSlice';
 import { COLORS } from '../theme/colors';
+import BrandLogo from './BrandLogo';
 
-const Header = ({ title, subtitle }) => {
+const Header = ({ title, subtitle, showLogo = false }) => {
   const [profileVisible, setProfileVisible] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector(state => state.auth.user);
@@ -41,6 +42,7 @@ const Header = ({ title, subtitle }) => {
       ]}
     >
       <View style={styles.titleBlock}>
+        {showLogo ? <BrandLogo width={150} style={styles.logo} /> : null}
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
@@ -58,6 +60,11 @@ const Header = ({ title, subtitle }) => {
         </View>
         <Text style={styles.profileButtonText}>Profile</Text>
       </TouchableOpacity>
+
+      <View style={styles.brandStripe}>
+        <View style={styles.stripeBlue} />
+        <View style={styles.stripeLime} />
+      </View>
 
       <Modal
         visible={profileVisible}
@@ -123,8 +130,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     backgroundColor: COLORS.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+  },
+  brandStripe: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 3,
+    flexDirection: 'row',
+  },
+  stripeBlue: {
+    flex: 1,
+    backgroundColor: COLORS.brandBlue,
+  },
+  stripeLime: {
+    flex: 1,
+    backgroundColor: COLORS.brandLime,
+  },
+  logo: {
+    marginBottom: 10,
   },
   titleBlock: {
     flex: 1,
@@ -170,7 +194,7 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(15, 15, 25, 0.45)',
+    backgroundColor: COLORS.overlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -181,7 +205,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     borderRadius: 20,
     padding: 22,
-    shadowColor: '#000',
+    shadowColor: COLORS.primaryDark,
     shadowOpacity: 0.15,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },

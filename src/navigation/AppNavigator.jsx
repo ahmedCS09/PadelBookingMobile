@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useDispatch, useSelector } from 'react-redux';
@@ -8,6 +8,7 @@ import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 import BookSlotScreen from '../screens/BookSlotScreen';
 import TabNavigator from './TabNavigator';
+import BrandLogo from '../components/BrandLogo';
 import { COLORS } from '../theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -22,14 +23,8 @@ const AppNavigator = () => {
 
   if (isRestoring) {
     return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: COLORS.background,
-        }}
-      >
+      <View style={styles.loading}>
+        <BrandLogo width={270} />
         <ActivityIndicator size="large" color={COLORS.primary} />
       </View>
     );
@@ -53,5 +48,15 @@ const AppNavigator = () => {
     </NavigationContainer>
   );
 };
+
+const styles = StyleSheet.create({
+  loading: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 28,
+    backgroundColor: COLORS.background,
+  },
+});
 
 export default AppNavigator;

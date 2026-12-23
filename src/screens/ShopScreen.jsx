@@ -761,7 +761,7 @@ const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
     justifyContent: 'center',
-    backgroundColor: 'rgba(15, 15, 25, 0.5)',
+    backgroundColor: COLORS.overlay,
     padding: 20,
   },
   modalContent: {

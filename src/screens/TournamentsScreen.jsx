@@ -353,13 +353,13 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   badge: {
-    backgroundColor: COLORS.primaryLight,
+    backgroundColor: COLORS.accentLight,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
   },
   badgeText: {
-    color: COLORS.primary,
+    color: COLORS.accentDark,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: COLORS.overlay,
   },
   modalCard: {
     backgroundColor: COLORS.surface,

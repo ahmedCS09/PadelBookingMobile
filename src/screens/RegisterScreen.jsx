@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { clearAuthError, registerUser } from '../store/authSlice';
+import BrandLogo from '../components/BrandLogo';
 import { COLORS } from '../theme/colors';
 
 const RegisterScreen = ({ navigation }) => {
@@ -45,6 +46,7 @@ const RegisterScreen = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
+          <BrandLogo width={200} style={styles.logo} />
           <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>
             Join the Padel community and start booking
@@ -141,6 +143,9 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 24,
+  },
+  logo: {
+    marginBottom: 22,
   },
   title: {
     fontSize: 28,

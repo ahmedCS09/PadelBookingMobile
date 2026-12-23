@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { clearAuthError, loginUser } from '../store/authSlice';
+import BrandLogo from '../components/BrandLogo';
 import { COLORS } from '../theme/colors';
 
 const LoginScreen = ({ navigation }) => {
@@ -37,10 +38,7 @@ const LoginScreen = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.brandHeader}>
-          <View style={styles.logoCircle}>
-            <Text style={styles.logoText}>P</Text>
-          </View>
-          <Text style={styles.title}>Padel Club</Text>
+          <BrandLogo width={270} />
           <Text style={styles.subtitle}>Sign in to book courts & matches</Text>
         </View>
 
@@ -120,29 +118,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 28,
   },
-  logoCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 14,
-  },
-  logoText: {
-    color: COLORS.white,
-    fontSize: 28,
-    fontWeight: '800',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: COLORS.text,
-  },
   subtitle: {
     fontSize: 15,
     color: COLORS.textSecondary,
-    marginTop: 6,
+    marginTop: 16,
   },
   card: {
     backgroundColor: COLORS.surface,

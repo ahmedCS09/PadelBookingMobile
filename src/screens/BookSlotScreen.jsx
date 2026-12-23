@@ -725,7 +725,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   dayNameActive: {
-    color: 'rgba(255,255,255,0.85)',
+    color: COLORS.onPrimaryMuted,
   },
   dayNum: {
     fontSize: 19,
@@ -739,7 +739,7 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.accent,
     marginTop: 4,
   },
   slotsHeader: {

@@ -180,13 +180,13 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   courtBadge: {
-    backgroundColor: COLORS.primaryLight,
+    backgroundColor: COLORS.accentLight,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
   },
   courtBadgeText: {
-    color: COLORS.primary,
+    color: COLORS.accentDark,
     fontSize: 12,
     fontWeight: '700',
   },
