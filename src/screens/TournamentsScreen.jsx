@@ -15,6 +15,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import AdminCreate from '../components/AdminCreate';
 import Header from '../components/Header';
+import LocationModal from '../components/LocationModal';
 import {
   getApiErrorMessage,
   getApiList,
@@ -25,6 +26,7 @@ import { payByCard, recordPayment } from '../services/cardPayment';
 import { saveAndVerify } from '../services/verifiedSave';
 import { COLORS } from '../theme/colors';
 import { tournamentForm } from '../utils/adminForms';
+import { getPin } from '../utils/location';
 
 const TournamentsScreen = () => {
   const user = useSelector(state => state.auth.user);
@@ -35,6 +37,7 @@ const TournamentsScreen = () => {
   const [busyId, setBusyId] = useState(null);
   const [inviteFor, setInviteFor] = useState(null);
   const [emails, setEmails] = useState('');
+  const [locationFor, setLocationFor] = useState(null);
   const [error, setError] = useState(null);
 
   const userId = user?.id || user?._id || user?.userId;
@@ -200,6 +203,7 @@ const TournamentsScreen = () => {
   const renderItem = ({ item, index }) => {
     const status = teamStatuses[item.id];
     const isBusy = busyId === item.id;
+    const pin = getPin(item);
     return (
       <View style={styles.card}>
         <View style={styles.rowTop}>
@@ -220,6 +224,18 @@ const TournamentsScreen = () => {
           {item.venue || item.location || 'Venue not listed'} · Entry:{' '}
           {item.entry_fee || 'Not listed'}
         </Text>
+
+        {pin ? (
+          <TouchableOpacity
+            style={styles.locationBtn}
+            onPress={() =>
+              setLocationFor({ pin, venue: item.venue || item.location })
+            }
+            activeOpacity={0.85}
+          >
+            <Text style={styles.locationBtnText}>View location</Text>
+          </TouchableOpacity>
+        ) : null}
 
         <TouchableOpacity
           style={[styles.joinBtn, status?.isPaid && styles.paidBtn]}
@@ -283,6 +299,14 @@ const TournamentsScreen = () => {
           }
         />
       )}
+
+      {locationFor ? (
+        <LocationModal
+          pin={locationFor.pin}
+          venue={locationFor.venue}
+          onClose={() => setLocationFor(null)}
+        />
+      ) : null}
 
       <Modal
         visible={Boolean(inviteFor)}
@@ -381,6 +405,19 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     marginTop: 4,
     marginBottom: 16,
+  },
+  locationBtn: {
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    borderRadius: 11,
+    paddingVertical: 11,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  locationBtnText: {
+    color: COLORS.primary,
+    fontSize: 14,
+    fontWeight: '700',
   },
   joinBtn: {
     backgroundColor: COLORS.primary,

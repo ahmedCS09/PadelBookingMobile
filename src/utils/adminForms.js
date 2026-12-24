@@ -186,6 +186,12 @@ export const tournamentForm = {
       required: true,
     },
     {
+      name: 'pin',
+      label: 'Map location (optional)',
+      isMap: true,
+      initial: null,
+    },
+    {
       name: 'prize',
       label: 'Prize pool',
       initial: 'PKR 100,000 Cash Pool',
@@ -209,9 +215,10 @@ export const tournamentForm = {
           : 'Enter a whole number from 2 to 128',
     },
   ],
-  create: values =>
+  create: ({ pin, ...values }) =>
     tournamentsAPI.create({
       ...values,
+      ...pin, // latitude and longitude, or nothing without a pin
       startDate: new Date(values.startDate).toISOString(),
       endDate: new Date(values.endDate).toISOString(),
       maxTeams: Number(values.maxTeams),
