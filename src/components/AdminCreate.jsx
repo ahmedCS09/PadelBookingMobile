@@ -18,6 +18,7 @@ import { getApiErrorMessage } from '../services/api';
 import { pickAndUploadPhoto } from '../services/photoUpload';
 import { COLORS } from '../theme/colors';
 import { formatDateInput, getFormErrors } from '../utils/adminForms';
+import LocationMap from './LocationMap';
 
 const getInitialValues = form =>
   Object.fromEntries(
@@ -54,7 +55,10 @@ const CreateFormModal = ({ form, onClose, onCreated }) => {
 
   const handleSubmit = async () => {
     const trimmed = Object.fromEntries(
-      Object.entries(values).map(([name, value]) => [name, value.trim()]),
+      Object.entries(values).map(([name, value]) => [
+        name,
+        typeof value === 'string' ? value.trim() : value,
+      ]),
     );
     const found = getFormErrors(form, trimmed, image?.imageUrl);
     setErrors(found);
@@ -90,7 +94,17 @@ const CreateFormModal = ({ form, onClose, onCreated }) => {
           {field.label}
           {field.required ? ' *' : ''}
         </Text>
-        {field.options ? (
+        {field.isMap ? (
+          <>
+            <Text style={styles.hint}>
+              Tap the map to drop a pin. Drag it to adjust.
+            </Text>
+            <LocationMap
+              pin={value}
+              onPick={pin => setValue(field.name, pin)}
+            />
+          </>
+        ) : field.options ? (
           <View style={styles.options}>
             {field.options.map(option => {
               const selected = option.value === value;
@@ -307,6 +321,11 @@ const styles = StyleSheet.create({
   },
   optionTextSelected: {
     color: COLORS.white,
+  },
+  hint: {
+    color: COLORS.textSecondary,
+    fontSize: 12,
+    marginBottom: 6,
   },
   error: {
     color: COLORS.danger,

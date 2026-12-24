@@ -4,6 +4,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { configureStore } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 import { launchImageLibrary } from 'react-native-image-picker';
+import { WebView } from 'react-native-webview';
 import AdminCreate from '../src/components/AdminCreate';
 import Header from '../src/components/Header';
 import ShopScreen from '../src/screens/ShopScreen';
@@ -177,6 +178,17 @@ test('creates a tournament and keeps the form open if saving fails', async () =>
   await type(root, 'Start date', '20270110');
   await type(root, 'End date', '20270112');
   await type(root, 'Venue', 'DHA');
+  await act(async () =>
+    root.findByType(WebView).props.onMessage({
+      nativeEvent: {
+        data: JSON.stringify({
+          type: 'pick',
+          latitude: 24.8,
+          longitude: 67.03,
+        }),
+      },
+    }),
+  );
   const submit = () =>
     act(async () =>
       root
@@ -195,8 +207,30 @@ test('creates a tournament and keeps the form open if saving fails', async () =>
       maxTeams: 16,
       category: 'knockout',
       level: 'open',
+      latitude: 24.8,
+      longitude: 67.03,
     }),
   );
+  expect(tournamentsAPI.create).toHaveBeenCalledTimes(2);
+  tournamentsAPI.create.mock.calls.forEach(([payload]) => {
+    expect(payload).toMatchObject({ latitude: 24.8, longitude: 67.03 });
+    expect(payload).not.toHaveProperty('pin');
+  });
+});
+
+test('creates a tournament without a map pin', async () => {
+  await tournamentForm.create({
+    startDate: '2027-01-10',
+    endDate: '2027-01-12',
+    maxTeams: '16',
+    pin: null,
+  });
+  // Exact match: a server may reject null coordinates, so none are sent.
+  expect(tournamentsAPI.create).toHaveBeenCalledWith({
+    startDate: '2027-01-10T00:00:00.000Z',
+    endDate: '2027-01-12T00:00:00.000Z',
+    maxTeams: 16,
+  });
 });
 
 test('rejects impossible or reversed tournament dates', () => {
